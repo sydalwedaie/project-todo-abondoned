@@ -2,7 +2,14 @@
   {
     "title": "Inbox",
     "description": "Start dumping your ideas here ...",
-    "todos": []
+    "todos": [
+      {
+        "title": "hello",
+        "description": "there",
+        "dueDate": 233,
+        "priority": 2
+      }
+    ]
   },
   {
     "title": "Project Alpha: Website Redesign",
