@@ -173,6 +173,10 @@ export default class Model {
     this.#collection.addProject(title, description);
   }
 
+  getProject(id) {
+    return this.#collection.getProject(id);
+  }
+
   editProject(id, updates) {
     const project = this.#collection.getProject(id);
     project.editProject(updates);

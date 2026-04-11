@@ -4,9 +4,21 @@ import sampleData from "../../assets/sample_data.json";
 
 export default class Controller {
   model = new Model();
-  view = new View();
   init() {
     this.model.init(sampleData);
-    this.view.init();
+    const view = new View(this.model);
+
+    // Inbox button setup
+    view.sidebarInbox.render();
+    view.sidebarInbox.bindProjectClick((id) => {
+      view.projectView(id).render();
+    });
+
+    // Projects list setup
+    view.sidebarProjectsList.render();
+    view.sidebarProjectsList.bindProjectClick((id) => {
+      view.projectView(id).render();
+      view.projectView(id).bindTodoClick(console.log);
+    });
   }
 }

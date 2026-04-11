@@ -33,6 +33,45 @@
     <title>myThings</title>
   </head>
   <body>
-    <main id="content">Hello things</main>
+    <div class="app-shell">
+      <nav class="sidebar">
+        <ul class="inbox"></ul>
+        <ul class="time-frames"></ul>
+        <ul class="projects-list"></ul>
+        <ul class="footer">
+          <button>Mission Control</button>
+        </ul>
+      </nav>
+      <main>
+        <div id="content"></div>
+
+        <dialog open closeby="none" class="todo-view">
+          <main>
+            <section class="todo-title-wrapper">
+              <input type="checkbox" />
+              <input type="text" placeholder="New To-Do" />
+            </section>
+            <section class="todo-details-wrapper">
+              <textarea name="todo-description" id=""></textarea>
+              <div class="todo-due-date">
+                <button>When?</button>
+                <input type="date" />
+              </div>
+              <div class="todo-priority">
+                <button>Priority</button>
+              </div>
+            </section>
+          </main>
+          <footer>
+            <section class="project-select">
+              <p>Project</p>
+            </section>
+            <section class="controls-wrapper">
+              <button>Cancel</button><button>Save</button>
+            </section>
+          </footer>
+        </dialog>
+      </main>
+    </div>
   </body>
 </html>
