@@ -1,12 +1,12 @@
 class Todo {
   #id = crypto.randomUUID();
   #priority = 0;
-  #isDone = false;
-  constructor(title, description, dueDate, priority) {
+  constructor(title, description, dueDate, priority, isDone) {
     this.title = title;
     this.description = description;
     this.dueDate = dueDate;
     this.priority = priority;
+    this.isDone = isDone;
   }
 
   // Expects an object of update details
@@ -15,7 +15,7 @@ class Todo {
   }
 
   toggleStatus() {
-    this.#isDone = !this.#isDone;
+    this.isDone = !this.isDone;
   }
 
   get id() {
@@ -30,10 +30,6 @@ class Todo {
 
   get priority() {
     return this.#priority;
-  }
-
-  get isDone() {
-    return this.#isDone;
   }
 }
 
@@ -59,8 +55,8 @@ class Project {
   }
 
   // Expects an object, containing the details
-  addTodo({ title, description, dueDate, priority }) {
-    const todo = new Todo(title, description, dueDate, priority);
+  addTodo({ title, description, dueDate, priority, isDone }) {
+    const todo = new Todo(title, description, dueDate, priority, isDone);
     this.#todos.push(todo);
   }
 
@@ -89,6 +85,12 @@ class Collection {
     return this.projects.find((project) => project.id === id);
   }
 
+  getProjectFromTodoId(todoId) {
+    return this.projects.find((project) =>
+      project.todos.find((todo) => todo.id === todoId)
+    );
+  }
+
   deleteProject(id) {
     if (id === this.inbox.id) {
       console.log("Inbox cannot be deleted!");
@@ -112,7 +114,7 @@ class Collection {
 }
 
 class Storage {
-  loadData(data, collection) {
+  loadCollection(data, collection) {
     data.forEach((project) => {
       collection.addProject(project.title, project.description);
       project.todos.forEach((todo) => {
@@ -121,7 +123,7 @@ class Storage {
     });
   }
 
-  saveData(collection) {
+  saveCollection(collection) {
     const storage = collection.projects.map((project) => {
       return {
         title: project.title,
@@ -145,6 +147,7 @@ class Storage {
 export default class Model {
   #collection = new Collection();
   #storage = new Storage();
+  #currentProjectId;
 
   get inbox() {
     return this.#collection.inbox;
@@ -154,14 +157,22 @@ export default class Model {
     return this.#collection.projects;
   }
 
+  get currentProjectId() {
+    return this.#currentProjectId;
+  }
+
+  set currentProjectId(id) {
+    this.#currentProjectId = id;
+  }
+
   // Collection methods
 
   loadCollection(data) {
-    this.#storage.loadData(data, this.#collection);
+    this.#storage.loadCollection(data, this.#collection);
   }
 
   saveCollection() {
-    this.#storage.saveData(this.#collection);
+    this.#storage.saveCollection(this.#collection);
   }
 
   clearCollection() {
@@ -175,6 +186,10 @@ export default class Model {
 
   getProject(id) {
     return this.#collection.getProject(id);
+  }
+
+  getProjectFromTodoId(todoId) {
+    return this.#collection.getProjectFromTodoId(todoId);
   }
 
   editProject(id, updates) {
@@ -196,7 +211,7 @@ export default class Model {
   }
 
   // Todo methods
-  #getTodo(id) {
+  getTodo(id) {
     const project = this.#collection.projects.find((project) =>
       project.getTodo(id)
     );
@@ -209,12 +224,12 @@ export default class Model {
   }
 
   editTodo(id, updates) {
-    const todo = this.#getTodo(id);
+    const todo = this.getTodo(id);
     todo.editTodo(updates);
   }
 
   toggleTodoStatus(id) {
-    const todo = this.#getTodo(id);
+    const todo = this.getTodo(id);
     todo.toggleStatus();
   }
 
@@ -228,17 +243,8 @@ export default class Model {
   init(sampleData) {
     const data = JSON.parse(localStorage.getItem("collection")) || sampleData;
     this.loadCollection(data);
+    this.currentProjectId = this.inbox.id;
   }
 }
 
-window.updates = {
-  title: "new milk",
-  description: "buy it now",
-};
-
-window.details = {
-  title: "hello",
-  description: "there",
-  dueDate: 233,
-  priority: 2,
-};
+window.model = new Model();

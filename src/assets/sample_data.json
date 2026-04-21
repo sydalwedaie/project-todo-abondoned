@@ -6,97 +6,108 @@
       {
         "title": "hello",
         "description": "there",
-        "dueDate": 233,
-        "priority": 2
+        "dueDate": 1776389086421,
+        "priority": 2,
+        "isDone": false
       }
     ]
   },
   {
-    "title": "Project Alpha: Website Redesign",
+    "title": "Website Redesign",
     "description": "Overhaul the company landing page with a modern aesthetic and improved UX.",
     "todos": [
       {
         "title": "Draft wireframes",
         "description": "Create low-fidelity mockups for the homepage and contact page.",
-        "dueDate": 1775433600,
-        "priority": 0
+        "dueDate": 1775963488291,
+        "priority": 0,
+        "isDone": true
       },
       {
         "title": "Select color palette",
         "description": "Choose a primary, secondary, and accent color based on brand guidelines.",
-        "dueDate": 1775606400,
-        "priority": 2
+        "dueDate": 1875963488291,
+        "priority": 2,
+        "isDone": true
       },
       {
         "title": "Client Review",
         "description": "Present initial concepts to the stakeholders for feedback.",
-        "dueDate": 1776038400,
-        "priority": 0
+        "dueDate": 1776389204214,
+        "priority": 0,
+        "isDone": false
       }
     ]
   },
   {
-    "title": "Project Beta: Gardening",
+    "title": "Gardening",
     "description": "Preparing the backyard for the spring planting season.",
     "todos": [
       {
         "title": "Buy seeds",
         "description": "Purchase tomato, basil, and bell pepper seeds.",
-        "dueDate": 1774828800,
-        "priority": 2
+        "dueDate": 1776389204214,
+        "priority": 2,
+        "isDone": false
       },
       {
         "title": "Soil aeration",
         "description": "Turn the soil in the raised beds.",
-        "dueDate": 1775001600,
-        "priority": 2
+        "dueDate": 1749945600000,
+        "priority": 2,
+        "isDone": true
       }
     ]
   },
   {
-    "title": "Project Gamma: Q3 Audit",
+    "title": "Q3 Audit",
     "description": "Internal review of financial records for the third quarter.",
     "todos": []
   },
   {
-    "title": "Project Delta: Fitness Challenge",
+    "title": "Fitness Challenge",
     "description": "A 30-day program focused on cardiovascular health and strength training.",
     "todos": [
       {
         "title": "Baseline 5k run",
         "description": "Record starting time for a 5km run.",
-        "dueDate": 1774224000,
-        "priority": 0
+        "dueDate": 1747094400000,
+        "priority": 0,
+        "isDone": false
       },
       {
         "title": "Meal prep",
         "description": "Prepare high-protein lunches for the week.",
-        "dueDate": 1774396800,
-        "priority": 1
+        "dueDate": 1752364800000,
+        "priority": 1,
+        "isDone": true
       },
       {
         "title": "Rest day",
         "description": "Light stretching and hydration only.",
-        "dueDate": 1774483200,
-        "priority": 2
+        "dueDate": 1744848000000,
+        "priority": 2,
+        "isDone": false
       },
       {
         "title": "Weight session",
         "description": "Focus on upper body compound lifts.",
-        "dueDate": 1774569600,
-        "priority": 1
+        "dueDate": 1745884800000,
+        "priority": 1,
+        "isDone": false
       }
     ]
   },
   {
-    "title": "Project Epsilon: Tech Stack Migration",
+    "title": "Tech Stack Migration",
     "description": "Moving legacy services from the old server to the cloud provider.",
     "todos": [
       {
         "title": "Database Backup",
         "description": "Ensure a full snapshot is taken before migration starts.",
-        "dueDate": 1776211200,
-        "priority": 0
+        "dueDate": 1776389204214,
+        "priority": 0,
+        "isDone": true
       }
     ]
   }
