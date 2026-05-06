@@ -137,8 +137,6 @@ class TimeFrames {
 export default class View {
   constructor(model) {
     this.model = model;
-    this.inbox = this.model.projects.slice(0, 1);
-    this.projects = this.model.projects.slice(1); // projects include the inbox
 
     this.contentEl = $("#content");
     this.inboxEl = $(".sidebar .inbox");
@@ -158,7 +156,7 @@ export default class View {
   }
 
   createSbInbox() {
-    const inbox = new ProjectsList(this.inbox);
+    const inbox = new ProjectsList(this.model.projects.slice(0, 1));
     const render = () => {
       this.inboxEl.appendChild(inbox.dom);
     };
@@ -173,6 +171,11 @@ export default class View {
       this.sbListEl.appendChild(list.dom);
     };
 
+    const selected = this.sbListEl.querySelector(
+      '[data-project-id="${this.model.currentProjectId}"]'
+    );
+
+    console.log(selected);
     return {
       render,
       bindEvents: list.bindEvents.bind(list),

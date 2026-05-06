@@ -23,6 +23,7 @@
     "webpack-merge": "^6.0.1"
   },
   "dependencies": {
+    "air-datepicker": "^3.6.0",
     "date-fns": "^4.1.0"
   }
 }

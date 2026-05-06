@@ -21,6 +21,8 @@ export default class Controller {
     renderSidebarProjects();
 
     const handleProjectView = (projectId) => {
+      model.currentProjectId = projectId;
+      renderSidebarProjects();
       const project = view.createProject(projectId);
       project.render();
       project.bindShowTodoModalEvent((todoId) => {
@@ -55,7 +57,6 @@ export default class Controller {
           handleProjectView(projectId);
         });
       });
-      model.currentProjectId = projectId;
     };
 
     sbInboxView.render();
